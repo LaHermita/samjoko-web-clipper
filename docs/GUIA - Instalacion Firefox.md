@@ -1,11 +1,11 @@
 ---
-version: 1.1
+version: 1.2
 estado: activo
-fecha: 2026-09-23
+fecha: 2026-10-29
 ---
 
 > [!summary] Resumen
-> Cómo empaquetar, cargar y probar Samjoko Web Clipper en Firefox. La extensión mantiene un único código base: el paquete Firefox se genera con `empaquetar-firefox.ps1` (Windows) o `empaquetar-firefox.sh` (Linux/macOS), que producen la carpeta `dist-firefox/` y el fichero único `dist-firefox.xpi`.
+> Cómo empaquetar, cargar y probar Samjoko Web Clipper en Firefox en modo desarrollador. La publicación en Firefox Add-ons (AMO) y la firma para instalación permanente están aplazadas indefinidamente. La extensión mantiene un único código base: el paquete Firefox se genera con `empaquetar-firefox.ps1` (Windows) o `empaquetar-firefox.sh` (Linux/macOS), que producen la carpeta `dist-firefox/` y el fichero único `dist-firefox.xpi`.
 
 ---
 
@@ -54,7 +54,7 @@ fecha: 2026-09-23
    > - **«El complemento está dañado»**: el `.zip`/`.xpi` que has cargado tiene `manifest.json` anidado dentro (`dist-firefox/manifest.json`), típico de comprimir la carpeta desde el gestor de ficheros. Usa `dist-firefox.xpi`, que lo coloca en la raíz.
 
    > [!note] Nota
-   > Los complementos temporales se pierden al reiniciar Firefox. Para uso diario, firma el paquete con `web-ext sign` o instálalo desde addons.mozilla.org.
+   > La carga desde `about:debugging` es temporal: Firefox retira el complemento al cerrar o reiniciar el navegador. Después de cada reinicio, vuelve a cargar `dist-firefox/manifest.json` desde esta página. La firma para instalación permanente y la publicación en AMO están aplazadas indefinidamente.
 
 3. **Probar el flujo básico**:
    - Captura rápida: popup → «Captura rápida» → notas/tags → «Guardar en carpeta» (se descarga el `.md`).
@@ -70,17 +70,18 @@ fecha: 2026-09-23
 - [ ] Opciones muestra el aviso «File System Access API no disponible».
 - [ ] Cambio de tema e idioma funcionales.
 
-## Empaquetado para AMO
+## Validación local del paquete (opcional)
+
+La distribución prevista es la carga temporal en modo desarrollador; no se genera ni se envía un paquete a AMO. Si necesitas comprobar el paquete localmente, puedes usar las herramientas de validación:
 
 ```bash
-npx web-ext lint --source-dir dist-firefox    # 0 errores = paquete válido
-npx addons-linter dist-firefox.xpi            # valida también el fichero único
-npx web-ext build --source-dir dist-firefox   # genera web-ext-artifacts/*.zip para subir a AMO
+npx web-ext lint --source-dir dist-firefox
+npx addons-linter dist-firefox.xpi
 ```
 
 ## Pendientes conocidos (Firefox)
 
-- `sidePanel.open` (popup → «Editor de bloques») **no está implementado en Firefox**: la lint marca `UNSUPPORTED_API`; hay que usar `chrome.sidebarAction.open()` con detección de navegador.
+- La apertura de la barra lateral desde el popup está implementada mediante `chrome.sidebarAction.open()`; la lint puede señalar `chrome.sidePanel` porque pertenece a la rama de Chrome, pero Firefox usa la API alternativa.
 - Captura rápida por atajo (`Ctrl+Shift+S`): verificar que la inyección de emergencia funciona igual que en Chrome.
 - Probar la subcarpeta en la descarga (Firefox normaliza la ruta relativa dentro de la carpeta de descargas).
-- Firmar el add-on para instalación permanente.
+- Publicación en Firefox Add-ons (AMO) y firma para instalación permanente: aplazadas indefinidamente; no forman parte del flujo actual.

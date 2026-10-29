@@ -57,7 +57,11 @@ fallos_totales=0
 
 ejecutar_pagina "ejecutor-fixtures.html" \
   "fixtures HTML → Markdown (5.9 / 5.10)" \
-  '"estado": "aprobado"' || fallos_totales=$((fallos_totales + 1))
+  '"estado": "aprobado"' \
+  '"enlacesDesactivadosPorDefecto": true' \
+  '"enlacesActivadosManualmente": true' \
+  '"editorIgualCaptura": true' \
+  '"separacionBloquesCorrecta": true' || fallos_totales=$((fallos_totales + 1))
 
 ejecutar_pagina "prueba-reescaneo.html" \
   "re-escaneo sin pérdidas + sin marcadores en el DOM (B2)" \

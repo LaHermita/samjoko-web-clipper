@@ -3,8 +3,8 @@ tipo: CHK
 tema: Publicación en Chrome Web Store
 proyecto: Samjoko Web Clipper
 estado: congelado
-version: 1.2
-fecha: 2026-09-28
+version: 1.3
+fecha: 2026-10-29
 fuentes:
   - https://policies.google.com/privacy?hl=es-419
   - https://developer.chrome.com/docs/webstore/program-policies/terms
@@ -16,8 +16,8 @@ fuentes:
 
 > Lista de verificación específica para la publicación de **Samjoko Web Clipper** en la Chrome Web Store. Basada en la Política de Privacidad de Google, el Acuerdo de Desarrollador de Chrome Web Store y las Políticas del Programa para Desarrolladores.
 
-> [!warning] Estado (2026-09-28): congelado
-> Decisión de alcance: **hasta nuevo aviso NO se publica en la Chrome Web Store**. La extensión se distribuye al equipo de desarrolladores cargándola en **modo desarrollador** (Chrome y Firefox). Este CHK queda aparcado; se retoma íntegro (con sus pendientes críticos) si se decide publicar.
+> [!warning] Estado (2026-10-29): congelado indefinidamente
+> Decisión de alcance: **la publicación en Chrome Web Store y Firefox Add-ons (AMO) queda aplazada indefinidamente**. La extensión se distribuye localmente a compañeros y amistades desarrolladores cargándola en **modo desarrollador** (Chrome y Firefox). Este CHK de Chrome queda aparcado; solo se reabre si se decide expresamente cambiar el alcance.
 
 ---
 
@@ -413,7 +413,7 @@ async function obtenerNombreArchivoUnico(manejadorDirectorio, nombreBase) {
 | §26 Exportación | ✅ | No maneja datos exportables. |
 
 > Creado: 2026-06-29  
-> Última actualización: 2026-09-23 (3ª auditoría) · versión del proyecto: 0.4.5  
+> Decisión de alcance actualizada: 2026-10-29 · auditoría de checklist: 2026-09-23 (3ª auditoría, versión auditada 0.4.5; no constituye auditoría de las versiones posteriores)
 > Auditoría realizada por: opencode (IA)  
 > Plantilla: checklist propia de este documento (no hay `PLANT` en el repositorio)  
 > Fuentes: [Política de Privacidad de Google](https://policies.google.com/privacy?hl=es-419), [Acuerdo para Desarrolladores](https://developer.chrome.com/docs/webstore/program-policies/terms), [Políticas del Programa](https://developer.chrome.com/docs/webstore/program-policies), [Políticas detalladas](https://developer.chrome.com/docs/webstore/program-policies/policies)
@@ -445,6 +445,6 @@ async function obtenerNombreArchivoUnico(manejadorDirectorio, nombreBase) {
 | Nombre/icono | **Pendiente** — verificar originalidad y no infracción de marcas. |
 
 > Creado: 2026-06-29  
-> Última actualización: 2026-09-23 (3ª auditoría) · versión del proyecto: 0.4.5  
+> Decisión de alcance actualizada: 2026-10-29 · auditoría de checklist: 2026-09-23 (3ª auditoría, versión auditada 0.4.5; no constituye auditoría de las versiones posteriores)
 > Plantilla: checklist propia de este documento (no hay `PLANT` en el repositorio)  
 > Fuentes: [Política de Privacidad de Google](https://policies.google.com/privacy?hl=es-419), [Acuerdo para Desarrolladores](https://developer.chrome.com/docs/webstore/program-policies/terms), [Políticas del Programa](https://developer.chrome.com/docs/webstore/program-policies), [Políticas detalladas](https://developer.chrome.com/docs/webstore/program-policies/policies)

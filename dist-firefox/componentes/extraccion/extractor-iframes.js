@@ -3,12 +3,33 @@
 
   var ns = SamjokoExtraccion;
 
+  // Comparación por URL, no por contentDocument: mientras la página del iframe
+  // no empieza a navegar, contentDocument es about:blank (mismo origen que la
+  // página padre) y un iframe cross-origin parecería same-origin (5.13).
   function esMismoOrigen(iframe) {
     try {
-      return !!iframe.contentDocument;
+      if (!iframe.contentDocument) return false;
+      var src = iframe.getAttribute('src') || '';
+      if (!src || src.charAt(0) === '#' || src.indexOf('about:') === 0) return true;
+      var urlSrc = new URL(src, document.baseURI);
+      var urlPropia = new URL(window.location.href);
+      return urlSrc.origin === urlPropia.origin;
     } catch (e) {
       return false;
     }
+  }
+
+  // 5.13 — Embeds cross-origin (YouTube, X/Twitter, Gist…): placeholder
+  // semántico en lugar de descartar el iframe. Los iframes de tracking o
+  // publicidad se omiten.
+  var PATRONES_IFRAME_EVITAR = /doubleclick|googlesyndication|google-analytics|googletagmanager|scorecardresearch|facebook\.com\/tr(\/|\?|$)|adservice|\/collect\/|piwik\.php/i;
+
+  function extraerEmbed(iframe) {
+    var src = (iframe.getAttribute('src') || '').trim();
+    if (!/^https?:\/\//i.test(src)) return null;
+    if (PATRONES_IFRAME_EVITAR.test(src)) return null;
+    var md = '> [!embed] ' + ns.limpiarUrl(src);
+    return { md: md, tipo: 'other', saltarVacio: true, datos: { contenido: md, src: src } };
   }
 
   function tieneContenidoUtil(documento) {
@@ -33,8 +54,12 @@
     return parrafos.join('\n\n');
   }
 
-  function extraerContenidoDocumento(doc, urlOrigen) {
-    var extraido = ns.extraer(doc, { urlOrigen: urlOrigen || (doc.URL || '') });
+  function extraerContenidoDocumento(doc, urlOrigen, opciones) {
+    opciones = opciones || {};
+    var extraido = ns.extraer(doc, {
+      urlOrigen: urlOrigen || (doc.URL || ''),
+      incluirEnlaces: opciones.incluirEnlaces === true
+    });
     if (extraido && extraido.bloques && extraido.bloques.length > 0) {
       var tieneContenidoReal = false;
       for (var b = 0; b < extraido.bloques.length; b++) {
@@ -52,12 +77,12 @@
         texto: textoPlano,
         contenido: textoPlano
       }];
-      return ns.ensamblarMarkdown(bloques, ns.extraerMetadatos(doc, urlOrigen), []);
+      return ns.ensamblarMarkdown(bloques, ns.extraerMetadatos(doc, urlOrigen), [], opciones);
     }
     return null;
   }
 
-  function extraerIframesRecursivo(documento, urlOrigen, profundidad, maxProfundidad, visitados) {
+  function extraerIframesRecursivo(documento, urlOrigen, profundidad, maxProfundidad, visitados, opciones) {
     if (profundidad > maxProfundidad) return [];
     if (!documento) return [];
 
@@ -79,14 +104,14 @@
       if (!tieneContenidoUtil(docIframe)) continue;
 
       try {
-        var extraido = extraerContenidoDocumento(docIframe, urlOrigen);
+        var extraido = extraerContenidoDocumento(docIframe, urlOrigen, opciones);
 
         if (extraido) {
           resultados.push(extraido);
         }
 
         var subResultados = extraerIframesRecursivo(
-          docIframe, urlOrigen, profundidad + 1, maxProfundidad, visitados
+          docIframe, urlOrigen, profundidad + 1, maxProfundidad, visitados, opciones
         );
         for (var s = 0; s < subResultados.length; s++) {
           resultados.push(subResultados[s]);
@@ -101,7 +126,7 @@
     nombre: 'iframes',
     etiquetas: ['iframe'],
     convertir: function(elemento) {
-      if (!esMismoOrigen(elemento)) return null;
+      if (!esMismoOrigen(elemento)) return extraerEmbed(elemento);
 
       var docIframe = elemento.contentDocument;
       if (!docIframe) return null;
@@ -112,7 +137,9 @@
       visitados[idIframe] = true;
 
       try {
-        var extraido = extraerContenidoDocumento(docIframe, document.URL || '');
+        var extraido = extraerContenidoDocumento(docIframe, document.URL || '', {
+          incluirEnlaces: ns.opcionesExtraccion && ns.opcionesExtraccion.incluirEnlaces === true
+        });
 
         if (!extraido) return null;
 
@@ -130,7 +157,9 @@
         if (!textoIframe.trim()) return null;
 
         var subResultados = extraerIframesRecursivo(
-          docIframe, document.URL || '', 1, 3, visitados
+          docIframe, document.URL || '', 1, 3, visitados, {
+            incluirEnlaces: ns.opcionesExtraccion && ns.opcionesExtraccion.incluirEnlaces === true
+          }
         );
 
         if (subResultados.length > 0) {

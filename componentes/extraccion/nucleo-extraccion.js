@@ -476,7 +476,8 @@ var SamjokoExtraccion = SamjokoExtraccion || {};
     return enlaces;
   };
 
-  ns.ensamblarMarkdown = function(bloques, metadata, enlaces) {
+  ns.ensamblarMarkdown = function(bloques, metadata, enlaces, opciones) {
+    opciones = opciones || {};
     var resultado = '';
     for (var i = 0; i < bloques.length; i++) {
       resultado += bloques[i].texto + '\n\n';
@@ -499,13 +500,13 @@ var SamjokoExtraccion = SamjokoExtraccion || {};
         tipo: 'links',
         texto: '## ' + tituloEnlaces + '\n\n' + enlacesFormateados,
         contenido: enlacesFormateados,
-        incluido: false
+        incluido: opciones.incluirEnlaces === true
       });
     }
 
     var tituloPagina = metadata && metadata.titulo ? metadata.titulo : '';
     var encabezado = tituloPagina ? '# ' + tituloPagina + '\n\n' : '';
-    var seccionEnlaces = enlacesFormateados
+    var seccionEnlaces = enlacesFormateados && opciones.incluirEnlaces === true
       ? '\n\n## ' + (typeof chrome !== 'undefined' ? chrome.i18n.getMessage('seccionEnlaces') : 'Enlaces') + '\n\n' + enlacesFormateados
       : '';
     var fuente = metadata && metadata.url
@@ -568,7 +569,9 @@ var SamjokoExtraccion = SamjokoExtraccion || {};
     // se pasa (pruebas/fixtures) o la base real del documento (incluye <base>).
     // Se restaura al terminar para no contaminar extracciones anidadas (iframes).
     var basePrevia = ns.baseExtraccion;
+    var opcionesPrevias = ns.opcionesExtraccion;
     ns.baseExtraccion = urlExterna || documento.baseURI || '';
+    ns.opcionesExtraccion = opciones;
 
     // Limpia los marcadores que versiones anteriores dejaban en el DOM de la
     // página: su presencia hacía que una segunda captura perdiera listas,
@@ -689,8 +692,9 @@ var SamjokoExtraccion = SamjokoExtraccion || {};
 
     bloques = ns.normalizarJerarquiaEncabezados(bloques);
 
-    var resultadoFinal = ns.ensamblarMarkdown(bloques, metadata, enlacesAcumulados);
+    var resultadoFinal = ns.ensamblarMarkdown(bloques, metadata, enlacesAcumulados, opciones);
     ns.baseExtraccion = basePrevia;
+    ns.opcionesExtraccion = opcionesPrevias;
     return resultadoFinal;
   };
 
@@ -702,13 +706,16 @@ var SamjokoExtraccion = SamjokoExtraccion || {};
     var todosBloques = [];
     var enlacesVistos = {};
     var enlacesUnidos = [];
+    var incluirEnlaces = false;
 
     for (var p = 0; p < resultados.length; p++) {
       var r = resultados[p];
 
       for (var b = 0; b < r.bloques.length; b++) {
         var bloq = r.bloques[b];
-        if (bloq.tipo !== 'links' && bloq.incluido !== false) {
+        if (bloq.tipo === 'links' && bloq.incluido === true) {
+          incluirEnlaces = true;
+        } else if (bloq.tipo !== 'links' && bloq.incluido !== false) {
           todosBloques.push(bloq);
         }
       }
@@ -747,7 +754,7 @@ var SamjokoExtraccion = SamjokoExtraccion || {};
       markdown = '# ' + metadataFusionada.titulo + '\n\n' + markdown;
     }
 
-    if (enlacesStr) {
+    if (enlacesStr && incluirEnlaces) {
       markdown += '## ' + tituloEnlaces + '\n\n' + enlacesStr;
     }
 

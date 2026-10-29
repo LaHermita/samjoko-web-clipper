@@ -159,16 +159,17 @@ function mostrarToast(texto, tipo, markdown) {
   }, tiempo);
 }
 
-async function extraerContenido(pestania) {
+async function extraerContenido(pestania, incluirEnlaces) {
+  var mensajeExtraccion = { accion: 'extraerMarkdown', incluirEnlaces: incluirEnlaces === true };
   try {
-    return await chrome.tabs.sendMessage(pestania.id, { accion: 'extraerMarkdown' });
+    return await chrome.tabs.sendMessage(pestania.id, mensajeExtraccion);
   } catch (errorIgnorado) {
     barra.establecerTexto(traducir('barraProgresoConectando'));
     await chrome.scripting.executeScript({
       target: { tabId: pestania.id },
       files: obtenerScriptsExtraccion()
     });
-    return await chrome.tabs.sendMessage(pestania.id, { accion: 'extraerMarkdown' });
+    return await chrome.tabs.sendMessage(pestania.id, mensajeExtraccion);
   }
 }
 
@@ -186,7 +187,7 @@ async function capturaRapida() {
       return;
     }
 
-    var extraido = await extraerContenido(pestania);
+    var extraido = await extraerContenido(pestania, configuracionPopup && configuracionPopup.incluirEnlaces);
 
     if (!extraido || !extraido.markdown) {
       barra.ocultar();

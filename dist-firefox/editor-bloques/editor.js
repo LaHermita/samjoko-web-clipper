@@ -119,6 +119,10 @@ function obtenerEtiquetaTipo(tipo) {
   return etiquetas[tipo] || '?';
 }
 
+function debeIncluirBloqueAlInicio(bloque) {
+  return bloque.incluido !== false && typeof bloque.texto === 'string' && bloque.texto.trim().length > 0;
+}
+
 function actualizarContador() {
   var seleccionados = 0;
   var total = bloquesExtraidos.length;
@@ -182,7 +186,6 @@ function regenerarMarkdown() {
 
   if (metadataPagina && metadataPagina.titulo) {
     partes.push('# ' + metadataPagina.titulo);
-    partes.push('');
   }
 
   for (var i = 0; i < bloquesExtraidos.length; i++) {
@@ -192,12 +195,10 @@ function regenerarMarkdown() {
   }
 
   if (metadataPagina && metadataPagina.url) {
-    partes.push('');
-    partes.push('---');
-    partes.push('*' + traducir('seccionFuente') + ': ' + metadataPagina.url + '*');
+    partes.push('---\n*' + traducir('seccionFuente') + ': ' + metadataPagina.url + '*');
   }
 
-  var md = partes.join('\n');
+  var md = ensamblarBloquesMarkdown(partes);
   if (configuracionEditor && configuracionEditor.ajusteLinea && configuracionEditor.ajusteLinea !== 'ninguno') {
     md = ajustarTexto(md, configuracionEditor.ajusteLinea);
   }
@@ -456,26 +457,19 @@ async function cargarContenido() {
     }
 
     var extraido;
+    var mensajeExtraccion = {
+      accion: 'extraerMarkdown',
+      incluirEnlaces: configuracionEditor && configuracionEditor.incluirEnlaces === true
+    };
     try {
-      extraido = await chrome.tabs.sendMessage(pestania.id, { accion: 'extraerMarkdown' });
+      extraido = await chrome.tabs.sendMessage(pestania.id, mensajeExtraccion);
     } catch (errorIgnorado) {
       barra.establecerTexto(traducir('barraProgresoConectando'));
       await chrome.scripting.executeScript({
         target: { tabId: pestania.id },
-        files: [
-          'componentes/extraccion/nucleo-extraccion.js',
-          'componentes/extraccion/extractor-inline.js',
-          'componentes/extraccion/extractor-texto.js',
-          'componentes/extraccion/extractor-listas.js',
-          'componentes/extraccion/extractor-codigo.js',
-          'componentes/extraccion/extractor-tablas.js',
-          'componentes/extraccion/extractor-citas.js',
-          'componentes/extraccion/extractor-multimedia.js',
-          'componentes/extraccion/extractor-iframes.js',
-          'extractor-contenido.js'
-        ]
+        files: obtenerScriptsExtraccion()
       });
-      extraido = await chrome.tabs.sendMessage(pestania.id, { accion: 'extraerMarkdown' });
+      extraido = await chrome.tabs.sendMessage(pestania.id, mensajeExtraccion);
     }
 
     barra.ocultar();
@@ -498,7 +492,7 @@ async function cargarContenido() {
         contenido: b.contenido,
         nivel: b.nivel,
         ordenada: b.ordenada,
-        estaIncluido: true
+        estaIncluido: debeIncluirBloqueAlInicio(b)
       };
     });
 
@@ -572,7 +566,6 @@ function construirMarkdownDesdeCero() {
 
   if (metadataPagina && metadataPagina.titulo) {
     partes.push('# ' + metadataPagina.titulo);
-    partes.push('');
   }
 
   for (var i = 0; i < bloquesExtraidos.length; i++) {
@@ -582,12 +575,10 @@ function construirMarkdownDesdeCero() {
   }
 
   if (metadataPagina && metadataPagina.url) {
-    partes.push('');
-    partes.push('---');
-    partes.push('*' + traducir('seccionFuente') + ': ' + metadataPagina.url + '*');
+    partes.push('---\n*' + traducir('seccionFuente') + ': ' + metadataPagina.url + '*');
   }
 
-  var md = partes.join('\n');
+  var md = ensamblarBloquesMarkdown(partes);
   if (configuracionEditor && configuracionEditor.ajusteLinea && configuracionEditor.ajusteLinea !== 'ninguno') {
     md = ajustarTexto(md, configuracionEditor.ajusteLinea);
   }

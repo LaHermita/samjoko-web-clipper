@@ -54,8 +54,12 @@
     return parrafos.join('\n\n');
   }
 
-  function extraerContenidoDocumento(doc, urlOrigen) {
-    var extraido = ns.extraer(doc, { urlOrigen: urlOrigen || (doc.URL || '') });
+  function extraerContenidoDocumento(doc, urlOrigen, opciones) {
+    opciones = opciones || {};
+    var extraido = ns.extraer(doc, {
+      urlOrigen: urlOrigen || (doc.URL || ''),
+      incluirEnlaces: opciones.incluirEnlaces === true
+    });
     if (extraido && extraido.bloques && extraido.bloques.length > 0) {
       var tieneContenidoReal = false;
       for (var b = 0; b < extraido.bloques.length; b++) {
@@ -73,12 +77,12 @@
         texto: textoPlano,
         contenido: textoPlano
       }];
-      return ns.ensamblarMarkdown(bloques, ns.extraerMetadatos(doc, urlOrigen), []);
+      return ns.ensamblarMarkdown(bloques, ns.extraerMetadatos(doc, urlOrigen), [], opciones);
     }
     return null;
   }
 
-  function extraerIframesRecursivo(documento, urlOrigen, profundidad, maxProfundidad, visitados) {
+  function extraerIframesRecursivo(documento, urlOrigen, profundidad, maxProfundidad, visitados, opciones) {
     if (profundidad > maxProfundidad) return [];
     if (!documento) return [];
 
@@ -100,14 +104,14 @@
       if (!tieneContenidoUtil(docIframe)) continue;
 
       try {
-        var extraido = extraerContenidoDocumento(docIframe, urlOrigen);
+        var extraido = extraerContenidoDocumento(docIframe, urlOrigen, opciones);
 
         if (extraido) {
           resultados.push(extraido);
         }
 
         var subResultados = extraerIframesRecursivo(
-          docIframe, urlOrigen, profundidad + 1, maxProfundidad, visitados
+          docIframe, urlOrigen, profundidad + 1, maxProfundidad, visitados, opciones
         );
         for (var s = 0; s < subResultados.length; s++) {
           resultados.push(subResultados[s]);
@@ -133,7 +137,9 @@
       visitados[idIframe] = true;
 
       try {
-        var extraido = extraerContenidoDocumento(docIframe, document.URL || '');
+        var extraido = extraerContenidoDocumento(docIframe, document.URL || '', {
+          incluirEnlaces: ns.opcionesExtraccion && ns.opcionesExtraccion.incluirEnlaces === true
+        });
 
         if (!extraido) return null;
 
@@ -151,7 +157,9 @@
         if (!textoIframe.trim()) return null;
 
         var subResultados = extraerIframesRecursivo(
-          docIframe, document.URL || '', 1, 3, visitados
+          docIframe, document.URL || '', 1, 3, visitados, {
+            incluirEnlaces: ns.opcionesExtraccion && ns.opcionesExtraccion.incluirEnlaces === true
+          }
         );
 
         if (subResultados.length > 0) {

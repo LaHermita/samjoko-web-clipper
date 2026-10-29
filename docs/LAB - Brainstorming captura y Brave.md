@@ -292,6 +292,9 @@ Impacto ↑
 
 ## Parte 2 — Migración y compatibilidad con Brave
 
+> [!warning] Exploración histórica, no decisión de distribución
+> Las alternativas de tiendas y despliegue que aparecen en esta sección son ideas de brainstorming. El alcance vigente (2026-10-29) es distribución local en modo desarrollador para compañeros y amistades desarrolladores; la publicación en Chrome Web Store y Firefox Add-ons (AMO) está aplazada indefinidamente. Consulta `docs/PROY - Roadmap.md`.
+
 ### Respuesta corta
 
 **No hace falta clonar el repositorio ni mantener un manifiesto separado.** Brave está basado en Chromium y soporta extensiones **Manifest V3** con las mismas APIs `chrome.*`. El mismo código debería funcionar cargándolo como extensión descomprimida o instalándolo desde la Chrome Web Store.
@@ -308,7 +311,7 @@ Impacto ↑
 | **D. Repo/fork separado** | Duplicar mantenimiento | **No recomendado** salvo branding distinto |
 | **E. Build con variante Brave** | Script que ajuste textos/URLs de actualización | Solo si se quiere branding o canal de update propio |
 
-**Recomendación**: opción **A** o **B** con un único repositorio. Añadir una guía de instalación Brave y detección de limitaciones en runtime.
+**Recomendación original de esta exploración**: opción **A** o **B** con un único repositorio. Es una propuesta histórica, no una decisión vigente de distribución; el alcance actual se indica en el aviso al inicio de esta parte.
 
 ---
 

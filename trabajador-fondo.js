@@ -303,16 +303,21 @@ chrome.commands.onCommand.addListener(async (comando) => {
     const [pestania] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!pestania || !pestania.id) return;
 
+    const configuracionTrabajador = await obtenerConfiguracion();
+    const mensajeExtraccion = {
+      accion: 'extraerMarkdown',
+      incluirEnlaces: configuracionTrabajador.incluirEnlaces === true
+    };
     let extraido;
     try {
-      extraido = await chrome.tabs.sendMessage(pestania.id, { accion: 'extraerMarkdown' });
+      extraido = await chrome.tabs.sendMessage(pestania.id, mensajeExtraccion);
     } catch (errorIgnorado) {
       try {
         await chrome.scripting.executeScript({
           target: { tabId: pestania.id },
           files: obtenerScriptsExtraccion()
         });
-        extraido = await chrome.tabs.sendMessage(pestania.id, { accion: 'extraerMarkdown' });
+        extraido = await chrome.tabs.sendMessage(pestania.id, mensajeExtraccion);
       } catch (errorInyeccion) {
         chrome.notifications.create('captura-rapida-error', {
           type: 'basic',
@@ -347,7 +352,6 @@ chrome.commands.onCommand.addListener(async (comando) => {
     }
 
     const tituloPagina = extraido.metadata && extraido.metadata.titulo ? extraido.metadata.titulo : pestania.title || '';
-    const configuracionTrabajador = await obtenerConfiguracion();
     const metadatosFrontales = generarMetadatosFrontales(extraido.metadata, configuracionTrabajador.usarMetadatosFrontales, '', configuracionTrabajador.camposFrontmatter);
     var contenidoFinal = metadatosFrontales + extraido.markdown;
     if (configuracionTrabajador.ajusteLinea && configuracionTrabajador.ajusteLinea !== 'ninguno') {

@@ -159,6 +159,14 @@ function generarMetadatosFrontales(metadata, usarMetadatosFrontales, notasPerson
   return lineas.join('\n');
 }
 
+function ensamblarBloquesMarkdown(bloques) {
+  return bloques.filter(function (bloque) {
+    return typeof bloque === 'string' && bloque.trim().length > 0;
+  }).map(function (bloque) {
+    return bloque.replace(/^\n+|\n+$/g, '');
+  }).join('\n\n');
+}
+
 function ajustarTexto(texto, ancho) {
   if (!ancho || ancho === 'ninguno') return texto;
   var maxCol = parseInt(ancho, 10);

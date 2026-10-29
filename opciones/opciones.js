@@ -9,6 +9,7 @@ var selectorTema = document.getElementById('selectorTema');
 var selectorAjusteLinea = document.getElementById('selectorAjusteLinea');
 var entradaSubcarpeta = document.getElementById('entradaSubcarpeta');
 var interruptorMetadatosFrontales = document.getElementById('interruptorMetadatosFrontales');
+var interruptorIncluirEnlaces = document.getElementById('interruptorIncluirEnlaces');
 var zonaCamposFrontmatter = document.getElementById('camposFrontmatter');
 var listaCamposFrontmatter = document.getElementById('listaCamposFrontmatter');
 var avisoModoDescarga = document.getElementById('avisoModoDescarga');
@@ -99,6 +100,8 @@ function inicializarInternacionalizacionConConfiguracion(config) {
   document.querySelector('#seccionFormato .campoEtiqueta').textContent = traducir('etiquetaFrontmatter');
   document.querySelector('#seccionFormato .campoDescripcion').textContent = traducir('descripcionFrontmatter');
   document.getElementById('etiquetaCamposFrontmatter').textContent = traducir('etiquetaCamposFrontmatter');
+  document.getElementById('etiquetaIncluirEnlaces').textContent = traducir('etiquetaIncluirEnlaces');
+  document.getElementById('descripcionIncluirEnlaces').textContent = traducir('descripcionIncluirEnlaces');
 
   document.getElementById('textoAtajos').textContent = traducir('textoAtajosTeclado');
   document.getElementById('textoCopyright').textContent = traducir('pieCopyright');
@@ -152,6 +155,7 @@ function sincronizarInterfaz(config) {
   selectorAjusteLinea.value = config.ajusteLinea || 'ninguno';
   entradaSubcarpeta.value = config.subcarpeta || '';
   interruptorMetadatosFrontales.checked = config.usarMetadatosFrontales !== false;
+  interruptorIncluirEnlaces.checked = config.incluirEnlaces === true;
   sincronizarCamposFrontmatter(config);
 }
 
@@ -228,6 +232,10 @@ async function inicializar() {
     } else {
       zonaCamposFrontmatter.classList.add('oculto');
     }
+  });
+
+  interruptorIncluirEnlaces.addEventListener('change', function () {
+    guardarCampo('incluirEnlaces', interruptorIncluirEnlaces.checked);
   });
 
   botonSeleccionar.addEventListener('click', async function () {

@@ -33,6 +33,7 @@ var ESQUEMA_CONFIG = {
   tema: 'string',
   subcarpeta: 'string',
   usarMetadatosFrontales: 'boolean',
+  incluirEnlaces: 'boolean',
   camposFrontmatter: 'object',
   ajusteLinea: 'string'
 };
@@ -43,16 +44,16 @@ const CAMPOS_FRONTMATTER_PREDETERMINADOS = Object.freeze({
   url_origen: true,
   fecha_captura: true,
   titulo: true,
-  tipo: true,
+  tipo: false,
   autor: true,
   fecha_publicacion: true,
   tags: true,
-  descripcion: true,
+  descripcion: false,
   idioma: true,
-  sitio_nombre: true,
+  sitio_nombre: false,
   tipo_contenido: true,
-  imagen_destacada: true,
-  tiempo_lectura: true,
+  imagen_destacada: false,
+  tiempo_lectura: false,
   notas_personales: true,
   estado: true
 });
@@ -62,6 +63,7 @@ const CONFIG_PREDETERMINADA = Object.freeze({
   tema: 'samjoko',
   subcarpeta: '',
   usarMetadatosFrontales: true,
+  incluirEnlaces: false,
   camposFrontmatter: { ...CAMPOS_FRONTMATTER_PREDETERMINADOS },
   ajusteLinea: 'ninguno'
 });
@@ -95,7 +97,14 @@ async function obtenerConfiguracion() {
     if (!validarConfiguracion(guardada)) {
       return { ...CONFIG_PREDETERMINADA };
     }
-    return { ...CONFIG_PREDETERMINADA, ...guardada };
+    return {
+      ...CONFIG_PREDETERMINADA,
+      ...guardada,
+      camposFrontmatter: {
+        ...CAMPOS_FRONTMATTER_PREDETERMINADOS,
+        ...guardada.camposFrontmatter
+      }
+    };
   } catch {
     return { ...CONFIG_PREDETERMINADA };
   }

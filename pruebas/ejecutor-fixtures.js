@@ -56,12 +56,64 @@ window.chrome.i18n = {
     return doc;
   }
 
+  function verificarSeparacionBloques() {
+    var bloques = [
+      '# Titulo',
+      'Parrafo uno.',
+      '- elemento uno\n- elemento dos',
+      '| A | B |\n|---|---|\n| 1 | 2 |',
+      '```js\nconst valor = 1;\n```',
+      'Parrafo final.'
+    ];
+    var esperado = bloques.join('\n\n');
+    var obtenido = ensamblarBloquesMarkdown(bloques);
+    return {
+      correcto: obtenido === esperado &&
+        obtenido.indexOf('Parrafo uno.\n\n- elemento uno\n- elemento dos') !== -1 &&
+        obtenido.indexOf('```js\nconst valor = 1;\n```\n\nParrafo final.') !== -1,
+      obtenido: obtenido
+    };
+  }
+
   function extraerDosVeces(fixture) {
     var doc = construirDocumento(fixture);
-    var primera = normalizar(SamjokoExtraccion.extraer(doc, { urlOrigen: fixture.urlOrigen }).markdown);
-    var segunda = normalizar(SamjokoExtraccion.extraer(doc, { urlOrigen: fixture.urlOrigen }).markdown);
+    var opciones = { urlOrigen: fixture.urlOrigen, incluirEnlaces: true };
+    var predeterminado = SamjokoExtraccion.extraer(doc, { urlOrigen: fixture.urlOrigen });
+    var primera = normalizar(SamjokoExtraccion.extraer(doc, opciones).markdown);
+    var segunda = normalizar(SamjokoExtraccion.extraer(doc, opciones).markdown);
+    var enlacesActivados = SamjokoExtraccion.extraer(doc, {
+      urlOrigen: fixture.urlOrigen,
+      incluirEnlaces: true
+    });
+    var partesEditor = [];
+    if (predeterminado.metadata && predeterminado.metadata.titulo) {
+      partesEditor.push('# ' + predeterminado.metadata.titulo);
+    }
+    predeterminado.bloques.forEach(function (bloque) {
+      if (bloque.tipo !== 'links' && bloque.incluido !== false) {
+        partesEditor.push(bloque.texto);
+      }
+    });
+    if (predeterminado.metadata && predeterminado.metadata.url) {
+      partesEditor.push('---\n*Fuente: ' + predeterminado.metadata.url + '*');
+    }
+    var markdownEditor = ensamblarBloquesMarkdown(partesEditor);
     var marcadores = doc.querySelectorAll('[data-bloque-procesado]').length;
-    return { primera: primera, segunda: segunda, marcadores: marcadores };
+    return {
+      primera: primera,
+      segunda: segunda,
+      marcadores: marcadores,
+      enlacesDesactivadosPorDefecto: predeterminado.markdown.indexOf('## Enlaces') === -1 &&
+        predeterminado.bloques.every(function (bloque) {
+          return bloque.tipo !== 'links' || bloque.incluido === false;
+        }),
+      enlacesActivadosManualmente: !enlacesActivados.enlaces ||
+        (enlacesActivados.markdown.indexOf('## Enlaces') !== -1 &&
+          enlacesActivados.bloques.some(function (bloque) {
+            return bloque.tipo === 'links' && bloque.incluido === true;
+          })),
+      editorIgualCaptura: normalizar(markdownEditor) === normalizar(predeterminado.markdown)
+    };
   }
 
   function diff(esperado, obtenido) {
@@ -114,7 +166,8 @@ window.chrome.i18n = {
     var parametros = new URLSearchParams(window.location.search);
     var modo = parametros.get('modo') || 'comparar';
     var fixtures = window.FIXTURES || [];
-    var salida = { modo: modo, total: fixtures.length, aprobadas: 0, fallidas: 0, resultados: [] };
+    var separacionBloques = verificarSeparacionBloques();
+    var salida = { modo: modo, total: fixtures.length, aprobadas: 0, fallidas: 0, resultados: [], separacionBloquesCorrecta: separacionBloques.correcto };
 
     if (typeof SamjokoExtraccion === 'undefined') {
       salida.estado = 'error';
@@ -139,9 +192,13 @@ window.chrome.i18n = {
       var sinMarcadores = extraccion.marcadores === 0;
       fila = {
         nombre: fixture.nombre,
-        ok: coincide && segundIgual && sinMarcadores,
+        ok: coincide && segundIgual && sinMarcadores && extraccion.enlacesDesactivadosPorDefecto &&
+          extraccion.enlacesActivadosManualmente && extraccion.editorIgualCaptura && separacionBloques.correcto,
         coincideConEsperado: coincide,
         segundaIgualQuePrimera: segundIgual,
+        enlacesDesactivadosPorDefecto: extraccion.enlacesDesactivadosPorDefecto,
+        enlacesActivadosManualmente: extraccion.enlacesActivadosManualmente,
+        editorIgualCaptura: extraccion.editorIgualCaptura,
         marcadores: extraccion.marcadores,
         obtenido: extraccion.primera,
         diff: coincide ? { faltan: [], sobran: [] } : diff(normalizar(fixture.esperado || ''), extraccion.primera)
@@ -152,10 +209,11 @@ window.chrome.i18n = {
     });
 
     if (modo !== 'generar') {
-      salida.estado = salida.fallidas === 0 && salida.total > 0 ? 'aprobado' : 'fallido';
+      salida.estado = salida.fallidas === 0 && salida.total > 0 && separacionBloques.correcto ? 'aprobado' : 'fallido';
       document.getElementById('resumen').textContent =
         'Estado: ' + salida.estado.toUpperCase() +
-        ' — ' + salida.aprobadas + '/' + salida.total + ' fixtures correctos.';
+        ' — ' + salida.aprobadas + '/' + salida.total + ' fixtures correctos.' +
+        (separacionBloques.correcto ? ' Separación entre bloques correcta.' : ' Falló la separación entre bloques.');
       document.title = 'Samjoko harness: ' + salida.estado;
     } else {
       document.getElementById('resumen').textContent =

@@ -1,21 +1,21 @@
 ---
-version: 2.2
+version: 2.3
 estado: activo
-objetivo: ESTABLE-EQUIPOINTERNO
+objetivo: ESTABLE-DISTRIBUCION-LOCAL
 alcance: carga en modo desarrollador (Chrome y Firefox)
-publicacion_tienda: diferida-hasta-nuevo-aviso
+publicacion_tiendas: aplazada-indefinidamente
 fase_activa: estabilidad
 fase: estabilidad, bloqueantes-manual, 5.2-pendiente, 5.9-parcial, 5.10-parcial, 5.11-parcial, 5.12-parcial, 5.14-pendiente, 5.17-parcial, 4.5-congelada
 ---
 
 > [!summary] Resumen
-> Hoja de ruta de Samjoko Web Clipper. **Objetivo actual: versión interna estable para el equipo de desarrolladores** — la extensión se carga en **modo desarrollador en Chrome y Firefox**; **hasta nuevo aviso no se publica en la Chrome Web Store** (su CHK queda `congelado`). Prioridad: que la extensión sea **operativa, eficaz y estable** (ver §Prioridad actual). Los bloqueantes de código de la auditoría de septiembre 2026 (**B1–B3** y **B8–B10**) están **corregidos y verificados con pruebas automatizadas**; queda la prueba manual en los dos navegadores. Las fases completadas (0–4, 5.1, 5.3, 5.4, 5.8, 5.13 y los parciales 5.9, 5.10, 5.11, 5.12 y 5.14) están archivadas en `docs/LOG - Historial de fases.md`. La deuda técnica **B4–B7** está cerrada, la fase **5.13** (imágenes, URLs y embeds) está completa y existe la **5.17** (fórmulas matemáticas, parcial).
+> Hoja de ruta de Samjoko Web Clipper. **Objetivo actual: versión estable para distribución local a compañeros y amistades desarrolladores indie** — la extensión se carga en **modo desarrollador en Chrome y Firefox**; la publicación en **Chrome Web Store y Firefox Add-ons (AMO) queda aplazada indefinidamente** (sus tareas de tienda/firma quedan congeladas). Prioridad: que la extensión sea **operativa, eficaz y estable** (ver §Prioridad actual). Los bloqueantes de código de la auditoría de septiembre 2026 (**B1–B3** y **B8–B10**) están **corregidos y verificados con pruebas automatizadas**; queda la prueba manual en los dos navegadores. Las fases completadas (0–4, 5.1, 5.3, 5.4, 5.8, 5.13 y los parciales 5.9, 5.10, 5.11, 5.12 y 5.14) están archivadas en `docs/LOG - Historial de fases.md`. La deuda técnica **B4–B7** está cerrada, la fase **5.13** (imágenes, URLs y embeds) está completa y existe la **5.17** (fórmulas matemáticas, parcial).
 
 ---
 
 ## Prioridad actual — operativa, eficaz y estabilidad 🔧
 
-**Contexto**: el grupo de desarrolladores va a usar la extensión cargándola directamente en el navegador en **modo desarrollador** (Chrome y Firefox). Hasta nuevo aviso **no se publica en la Chrome Web Store**: por eso los trabajos de publicación (CHK de tienda, política de privacidad en dominio propio, cuenta de desarrollador, firma AMO, WCAG como requisito) quedan **congelados**.
+**Contexto**: compañeros de desarrollo y amistades desarrolladoras indie van a usar la extensión cargándola localmente en **modo desarrollador** (Chrome y Firefox). La publicación en **Chrome Web Store y Firefox Add-ons (AMO) queda aplazada indefinidamente**. Los trabajos que solo son necesarios para publicar o distribuir paquetes firmados (checklists de tiendas, cuenta de desarrollador, política de privacidad en dominio público y firma AMO) quedan **congelados**; se reabrirán únicamente si cambia expresamente el alcance.
 
 Orden de prioridad:
 
@@ -23,20 +23,20 @@ Orden de prioridad:
 2. **Robustez del pipeline** — **5.13** ✅ (URLs relativas, lazy-load, imágenes decorativas y embeds), **5.2** (detectar «leer más»), **5.14** (tablas de presentación).
 3. **Los dos navegadores objetivo operan igual** — prueba manual del flujo completo en Chrome (modo desarrollador) y Firefox (carga temporal desde `dist-firefox/`).
 4. **Deuda técnica que afecta a la estabilidad** — cerrada en esta sesión: **B4** (lista de extractores duplicada), **B5** (detección de FSA unificada), **B6** (toast accesible con teclado) y **B7** (`.gitignore`).
-5. **Puesta a punto del equipo** — instrucciones cortas de carga, de actualización tras cada `git pull` y canal para reportar fallos (captura + URL + navegador).
+5. **Puesta a punto para la distribución local** — instrucciones cortas de carga y actualización, más un canal para reportar fallos (captura + URL + navegador).
 
 **Primer entregable bajo este objetivo:**
 
-- [x] **Onboarding del equipo**: consolidar en `README.md` la sección de carga en modo desarrollador (ya escrita) y añadir plantilla de reporte de fallo (navegador + URL + pasos + captura) con enlace a `pruebas/`. **Hecho**: sección «Reportar un fallo / Report a bug» añadida al README.
+- [x] **Onboarding para compañeros y amistades desarrolladores**: consolidar en `README.md` la sección de carga en modo desarrollador y añadir plantilla de reporte de fallo (navegador + URL + pasos + captura) con enlace a `pruebas/`. **Hecho**: sección «Reportar un fallo / Report a bug» añadida al README.
 
 > [!note] Congelado hasta nuevo aviso
-> **Fase 4.5 (accesibilidad)**, **publicación en Chrome Web Store** (`CHK - Publicacion...`), **Brave (5.16)** y **firma AMO**. Se retoman si cambia el alcance.
+> **Fase 4.5 (accesibilidad integral)**, **publicación en Chrome Web Store y Firefox Add-ons (AMO)** (`CHK - Publicacion...` para Chrome), **Brave (5.16)** y **firma AMO**. Se retoman únicamente si cambia expresamente el alcance.
 
 ---
 
 ## Bloqueantes de estabilidad ⚠️
 
-Defectos detectados en la auditoría de código (septiembre 2026). **B1, B2, B3, B8, B9 y B10 están corregidos y verificados con pruebas automatizadas**; antes de distribuir el paquete al equipo queda la prueba manual en los dos navegadores (último ítem de la sección).
+Defectos detectados en la auditoría de código (septiembre 2026). **B1, B2, B3, B8, B9 y B10 están corregidos y verificados con pruebas automatizadas**; antes de ampliar la distribución local queda la prueba manual en los dos navegadores (último ítem de la sección).
 
 - [x] **B1 — `ajustarTexto()` se usa sin `await`**: la función se declaraba `async` en `base-datos.js:162` sin ningún `await` dentro, y sus 5 call sites la asignan sincrónicamente (`editor-bloques/editor.js:202` y `:592`, `ventana-emergente/ventana.js:283` y `:368`, `trabajador-fondo.js:365`). Con «Ajuste de línea» activo (80/100/120) la variable contiene una `Promise`: guardar en carpeta falla con *object could not be cloned* y descargar genera un `.md` con `[object Promise]`. **Corrección mínima**: quitar `async` de `base-datos.js:162` (no awaita nada). Afecta a **5.8**, marcada como completada. **Corregido** y verificado con `pruebas/prueba-ajuste-linea.html`: devuelve `string` (no `Promise`) y el ajuste a 80 produce líneas de 79 caracteres.
 - [x] **B2 — `data-bloque-procesado` persiste en el DOM de la página**: `nucleo-extraccion.js:620` marca los contenedores (`ul`, `ol`, `table`, `pre`, `blockquote`, `figure`) y la línea 545 los salta en cada corrida; no existía ningún `removeAttribute`. En la **segunda captura de la misma pestaña** (botón ⟳ re-escanear o captura repetida) desaparecen listas, tablas, código, citas e imágenes. Además muta el DOM del sitio visitado. **Corregido**: el control vive en memoria (`contenedoresProcesados` + `ns.tieneAncestroProcesado()`) y `extraer()` limpia los marcadores heredados al arrancar. Verificado con `pruebas/prueba-reescaneo.html`: 0 marcadores en el DOM y 2ª captura idéntica a la 1ª.
@@ -44,10 +44,11 @@ Defectos detectados en la auditoría de código (septiembre 2026). **B1, B2, B3,
 - [x] **B8 — Las tablas nunca se extraían**: `componentes/extraccion/extractor-tablas.js` hacía `return !elemento.closest('table')` en `esAplicable()`, pero `closest()` **incluye el propio elemento** → siempre devolvía `false` y toda tabla se descartaba (regresión de **5.3**, que está cerrada como ✅). **Corregido**: `elemento.closest('table') === elemento` (solo la tabla exterior; las anidadas siguen excluidas). Verificado: tabla con `rowspan` correcta y sin duplicados.
 - [x] **B9 — Elementos inline duplicados como bloques**: `<code>` e `<img>` dentro de un `<p>` o de un encabezado se volvían a extraer como bloque propio (solo `blockquote`, `pre`, `table`, `figure`, `ul` y `ol` contaban como contenedores) → el párrafo salía dos veces con su código o imagen. **Corregido**: cualquier bloque ya convertido excluye a sus descendientes (`ns.tieneAncestroProcesado()` sobre `nodosProcesados`). Detectado por el harness de **5.10** («código en párrafos»).
 - [x] **B10 — Lista dentro de cita pegada sin saltos**: un `<ul>` dentro de un `<blockquote>` se aplanaba a `Primer puntoSegundo punto`. **Corregido** en `componentes/extraccion/extractor-citas.js`: cada ítem en su línea con su marca (`> - ítem`, `> 1. ítem`). Detectado por el harness de **5.10** («listas dentro de citas»).
-- [ ] **Prueba manual en Chrome y Firefox** antes de distribuir al equipo _(Chrome superó el primer pase; repetir el pase tras **B4**/**5.17** — en especial capturar una página de Wikipedia con fórmulas y verificar la recarga de la extensión)_:
+- [ ] **Prueba manual en Chrome y Firefox** antes de ampliar la distribución local a compañeros y amistades desarrolladores _(Chrome superó el primer pase; repetir el pase tras **B4**/**5.17** — en especial capturar una página de Wikipedia con fórmulas y verificar la recarga de la extensión)_:
   - **Chrome**: recargar en `chrome://extensions` → popup (captura rápida + descarga), editor (capturar → ⟳ re-escanear → capturar otra vez), opciones (ajuste de línea 80 → guardar).
   - **Firefox**: `./empaquetar-firefox.sh` → `about:debugging#/runtime/this-firefox` → cargar `dist-firefox/manifest.json` como complemento temporal → mismo flujo (el guardado va por Downloads API).
-  - Las pruebas automatizadas son `pruebas/prueba-reescaneo.html` y `pruebas/prueba-ajuste-linea.html`: se abren en Chrome y pintan el resultado en la propia página.
+  - En ambos navegadores, comparar dos párrafos contiguos entre Captura Rápida y Editor de bloques y confirmar que hay una línea en blanco entre bloques, manteniendo intactos listas, tablas y código.
+  - Las pruebas automatizadas son `pruebas/prueba-reescaneo.html` y `pruebas/prueba-ajuste-linea.html`: se abren en Chrome y pintan el resultado en la propia página; el fixture HTML también verifica la equivalencia del ensamblado de bloques.
 
 **Deuda técnica (no bloqueantes):**
 
@@ -60,7 +61,7 @@ Defectos detectados en la auditoría de código (septiembre 2026). **B1, B2, B3,
 
 ## Fase 4.5 — Accesibilidad integral ⏸️ (congelada)
 
-Objetivo: que la extensión sea utilizable con lectores de pantalla, navegación exclusiva por teclado, y cumpla WCAG 2.1 nivel AA. **Congelada hasta nuevo aviso**: al distribuirse internamente en modo desarrollador deja de ser requisito de publicación (`CHK - Accesibilidad.md` → `estado: congelado`); se retoma a petición del equipo.
+Objetivo: que la extensión sea utilizable con lectores de pantalla, navegación exclusiva por teclado, y cumpla WCAG 2.1 nivel AA. **Congelada hasta nuevo aviso**: la auditoría integral se aplaza mientras la prioridad sea consolidar la estabilidad de la distribución local (`CHK - Accesibilidad.md` → `estado: congelado`); se retoma si cambia el alcance o se prioriza expresamente.
 
 > [!info] Fuente única de verdad
 > El detalle verificable y **los estados** viven en [`docs/CHK - Accesibilidad.md`](CHK%20-%20Accesibilidad.md). Aquí solo se resume el alcance: **no duplicar casillas en este documento.**
@@ -77,7 +78,7 @@ Objetivo: que la extensión sea utilizable con lectores de pantalla, navegación
 
 ## Fase 5 — Calidad de captura para Obsidian 🔧
 
-Mejoras pendientes del pipeline de extracción para la versión interna estable. Las sub-fases completadas (5.1, 5.3, 5.4, 5.8, 5.13, 5.9-parcial, 5.10-parcial, 5.11-parcial, 5.12-parcial, 5.14-parcial) están en `docs/LOG - Historial de fases.md`.
+Mejoras pendientes del pipeline de extracción para consolidar la distribución local estable. Las sub-fases completadas (5.1, 5.3, 5.4, 5.8, 5.13, 5.9-parcial, 5.10-parcial, 5.11-parcial, 5.12-parcial, 5.14-parcial) están en `docs/LOG - Historial de fases.md`.
 
 **Principio rector**: cada bloque nuevo debe poder añadirse sin tocar el núcleo del extractor (patrón **estrategia/plugin** interno).
 
@@ -149,9 +150,9 @@ Capturar fórmulas como LaTeX para Obsidian (`$…$` en línea, `$$…$$` displa
 
 ---
 
-## Diferidas — hasta consolidar la versión interna
+## Diferidas — hasta consolidar la versión estable de distribución local
 
-Estas funcionalidades se diferirán hasta que la versión interna para el equipo esté operativa, eficaz y estable, por prioridad o complejidad.
+Estas funcionalidades se diferirán hasta que la versión de distribución local esté operativa, eficaz y estable, por prioridad o complejidad.
 
 ### 5.5 — Enriquecimiento semántico (NLP ligero)
 
@@ -215,7 +216,7 @@ La extensión funciona en Brave (basado en Chromium, MV3) con un solo `manifest.
 
 ## Fase 6 — Madurez
 
-- [ ] Migrar a Firefox _(paquete listo: `empaquetar-firefox.ps1` (Windows) / `empaquetar-firefox.sh` (Linux/macOS) → `dist-firefox/` + `dist-firefox.xpi`; background como event page, `sidebar_action`, guardado por Downloads API. Validado: `web-ext lint` = **0 errores** y carga temporal verificada en Firefox 156; ref: `docs/GUIA - Instalacion Firefox.md`. Pendiente: **prueba manual del flujo completo** (ahora prioritaria: Firefox es navegador objetivo) y firma para AMO _(congelada: se carga temporal en `about:debugging`, no requiere firma)_)
+- [x] **Compatibilidad de desarrollo con Firefox** _(paquete listo: `empaquetar-firefox.ps1` (Windows) / `empaquetar-firefox.sh` (Linux/macOS) → `dist-firefox/` + `dist-firefox.xpi`; background como event page, `sidebar_action`, guardado por Downloads API. Validado anteriormente con `web-ext lint` = **0 errores** y carga temporal en Firefox 156; ref: `docs/GUIA - Instalacion Firefox.md`. Pendiente la prueba manual del flujo completo. La publicación/firma para AMO queda aplazada indefinidamente y congelada.)_
 - [x] **Apertura del panel lateral multi-navegador**: `ventana-emergente/ventana.js:218-233` ya detecta el entorno — `chrome.sidePanel.open()` en Chrome, `chrome.sidebarAction.open()` en Firefox y apertura en pestaña como último recurso. La advertencia «`sidePanel.open` no soportado en Firefox» queda resuelta en código (la refleja `docs/GUIA - Instalacion Firefox.md` §83)
 - [ ] Seleccionar elementos específicos de la página (clic para elegir)
 - [ ] Vista previa del Markdown renderizado

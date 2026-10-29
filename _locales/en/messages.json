@@ -265,6 +265,12 @@
   "etiquetaCamposFrontmatter": {
     "message": "Frontmatter fields"
   },
+  "etiquetaIncluirEnlaces": {
+    "message": "Include links section"
+  },
+  "descripcionIncluirEnlaces": {
+    "message": "Adds a list of links detected in the content at the end of the capture."
+  },
   "mensajeConfigGuardada": {
     "message": "Settings saved"
   },

@@ -19,7 +19,7 @@
   <img alt="CSS3" src="https://img.shields.io/badge/CSS-Themes-1572b6?style=flat-square&logo=css3&logoColor=white">
   <img alt="IndexedDB" src="https://img.shields.io/badge/Storage-IndexedDB-7a9b5f?style=flat-square&logo=databricks&logoColor=white">
   <img alt="Licencia" src="https://img.shields.io/badge/Licencia-MIT-8c8986?style=flat-square">
-  <img alt="Versión" src="https://img.shields.io/badge/Versión-0.4.5-d47a2c?style=flat-square">
+  <img alt="Versión" src="https://img.shields.io/badge/Versión-0.4.8-d47a2c?style=flat-square">
 </p>
 
 ---
@@ -39,6 +39,7 @@
 | Extrae el contenido principal de la página como Markdown             | Extracts main page content as Markdown                      |
 | Pipeline inteligente de limpieza (filtro boilerplate, enlaces, etc.) | Smart cleaning pipeline (boilerplate filter, link density)  |
 | Editor de bloques en panel lateral para revisar antes de guardar     | Side panel block editor to review before saving             |
+| Párrafos separados por líneas en blanco, igual que en Captura Rápida | Paragraphs separated by blank lines, matching Quick Capture |
 | Enlaces recolectados solo del contenido válido, toggleables          | Links collected only from valid content, toggleable         |
 | Scoping automático a `<article>` si la página lo usa                 | Auto-scoping to `<article>` when the page uses it           |
 | Frontmatter YAML configurable campo por campo                        | Configurable YAML frontmatter, field by field               |
@@ -75,16 +76,18 @@ El tema por defecto es **Samjoko**. Para cambiar de tema, modifica el atributo `
 
 ## Instalación / Installation
 
-### Para el equipo / For the team — modo desarrollador
+### Para compañeros y amistades desarrolladores — modo desarrollador
+
+Clona el repositorio (`git clone https://github.com/LaHermita/samjoko-web-clipper.git`) y carga la extensión localmente siguiendo los pasos de tu navegador.
 
 > [!IMPORTANT]
-> **Hasta nuevo aviso la extensión NO está publicada en la Chrome Web Store.** Se distribuye cargándola directamente en el navegador en modo desarrollador.
+> **La publicación en Chrome Web Store y Firefox Add-ons (AMO) queda aplazada indefinidamente.** Samjoko se distribuye cargándola localmente en modo desarrollador; no se publicará en ninguna tienda hasta que se decida expresamente cambiar este alcance.
 
 **Chrome**
 
 1. Abre `chrome://extensions` y activa «Modo desarrollador».
 2. «Cargar descomprimida» → selecciona la carpeta del repositorio.
-3. Tras cada `git pull`, pulsa el icono de recargar ↻ de la tarjeta de la extensión.
+3. Para actualizarla, trae los últimos cambios del repositorio (`git pull`) y pulsa el icono de recargar ↻ de la tarjeta de la extensión.
 4. Haz clic en el icono de Samjoko y captura cualquier página.
 
 **Firefox**
@@ -92,49 +95,16 @@ El tema por defecto es **Samjoko**. Para cambiar de tema, modifica el atributo `
 1. Genera el paquete: `./empaquetar-firefox.sh` (Linux/macOS) o `empaquetar-firefox.ps1` (Windows).
 2. Abre `about:debugging#/runtime/this-firefox`.
 3. «Cargar complemento temporal…» → selecciona `dist-firefox/manifest.json`.
-4. Tras cada cambio vuelve a generar el paquete y recarga (Firefox no recarga la extensión automáticamente).
+4. Para actualizarla, trae los últimos cambios del repositorio, vuelve a generar el paquete y recarga la extensión (Firefox no recarga los cambios automáticamente).
 
-### Para desarrollo / For development
-
-```bash
-# Clonar el repositorio
-git clone https://github.com/LaHermita/samjoko-web-clipper.git
-
-# Cargar en Chrome
-# 1. Abre chrome://extensions
-# 2. Activa «Modo desarrollador»
-# 3. Clic en «Cargar descomprimida»
-# 4. Selecciona la carpeta del proyecto
-```
-
-#### Firefox / For Firefox
-
-La extensión mantiene un único código base: el paquete Firefox (event page, `sidebar_action`, guardado por descargas) se genera con el script de empaquetado. Consulta [`docs/GUIA - Instalacion Firefox.md`](docs/GUIA%20-%20Instalacion%20Firefox.md) para la guía completa.
-
-```powershell
-# Genera dist-firefox/ y dist-firefox.xpi con el manifest transformado para Firefox (Windows)
-powershell -NoProfile -ExecutionPolicy Bypass -File empaquetar-firefox.ps1
-
-# Cargar en Firefox
-# 1. Abre about:debugging#/runtime/this-firefox
-# 2. Clic en «Cargar complemento temporal...»
-# 3. Selecciona dist-firefox/manifest.json (o dist-firefox.xpi)
-```
-
-```bash
-# Genera dist-firefox/ y dist-firefox.xpi con el manifest transformado para Firefox (Linux/macOS)
-./empaquetar-firefox.sh
-
-# Cargar en Firefox
-# 1. Abre about:debugging#/runtime/this-firefox
-# 2. Clic en «Cargar complemento temporal...»
-# 3. Selecciona dist-firefox/manifest.json (o dist-firefox.xpi)
-```
+Para Firefox, los comandos de empaquetado y la guía de carga temporal están en [`docs/GUIA - Instalacion Firefox.md`](docs/GUIA%20-%20Instalacion%20Firefox.md).
 
 > [!NOTE]
 > Usa `about:debugging`, no `about:addons` → «Instalar complemento desde archivo…»: ese menú solo admite `.xpi` firmado. Y no comprimas la carpeta a mano: si `manifest.json` no queda en la raíz del zip, Firefox lo rechaza como «complemento dañado».
 
 > [!NOTE]
+> Firefox retira los complementos temporales al cerrar o reiniciar el navegador. Después de cada reinicio, vuelve a cargar `dist-firefox/manifest.json` desde `about:debugging`. La publicación en Firefox Add-ons (AMO) y la firma para instalación permanente están aplazadas indefinidamente.
+>
 > Firefox no soporta la File System Access API: en ese navegador las capturas se descargan como archivos `.md` (Downloads API) en lugar de guardarse directamente en la carpeta de la bóveda.
 
 ---
@@ -195,6 +165,8 @@ Cubre tres suites y sale con código `1` si algo falla:
 | `ejecutor-fixtures.html` | 11 fixtures contra su Markdown esperado (formato inline, anti-duplicación, fórmulas e imágenes) |
 | `prueba-reescaneo.html` | doble captura idéntica y 0 marcadores en el DOM |
 | `prueba-ajuste-linea.html` | el ajuste de línea devuelve `string`, nunca una `Promise` |
+
+El fixture de extracción también compara la composición del Editor de bloques con Captura Rápida y verifica separadores entre párrafos, listas, tablas y código.
 
 El Markdown esperado vive en `pruebas/fixtures.js`. Tras un cambio **deliberado** del extractor, regenera el oro con `pruebas/ejecutor-fixtures.html?modo=generar` y **revísalo a mano** antes de pegarlo en `fixtures.js`.
 

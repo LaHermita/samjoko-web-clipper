@@ -5,12 +5,20 @@ proyecto: Samjoko Web Clipper
 estado: archivado
 version: 1.3
 fecha_inicio: 2026-05-20
-fecha_cierre: 2026-09-28
+fecha_cierre: 2026-10-29
 ---
 
 # LOG - Historial de fases — Roadmap completado
 
-> Registro histórico de las fases completadas de Samjoko Web Clipper. Este documento preserve el historial de trabajo realizado mientras el PROY - Roadmap.md se mantiene enfocado en el trabajo activo y pendiente.
+> Registro histórico de las fases completadas de Samjoko Web Clipper. Este documento preserva el historial de trabajo realizado mientras el PROY - Roadmap.md se mantiene enfocado en el trabajo activo y pendiente.
+
+## 2026-10-29 — Espaciado entre bloques en el Editor de bloques
+
+- **Causa**: Captura Rápida usa el Markdown ensamblado por el extractor, que separa los bloques con líneas en blanco; el Editor de bloques reconstruía el documento con un solo salto entre cada bloque.
+- **Corrección**: el ensamblador compartido ahora une los bloques seleccionados con una línea en blanco y conserva los saltos internos de listas, tablas y bloques de código. La previa, copia, descarga y guardado del editor usan el mismo ensamblado.
+- **Regresión**: el harness compara la salida del editor con Captura Rápida y comprueba la separación entre texto, listas, tablas y código.
+- **Verificación**: suite automatizada 3/3, comprobaciones sintácticas y `git diff --check` correctos.
+
 
 ---
 

@@ -2,17 +2,17 @@
 tipo: CHK
 tema: Accesibilidad
 proyecto: Samjoko Web Clipper
-version: 1.4
+version: 1.5
 estado: congelado
-fecha: 2026-09-28
+fecha: 2026-10-29
 ---
 
 # CHK - Accesibilidad
 
 Checklist verificable de accesibilidad para Samjoko Web Clipper. Basada en WCAG 2.1 nivel AA.
 
-> [!warning] Estado (2026-09-28): congelado
-> La extensión pasa a distribución interna en **modo desarrollador** (Chrome y Firefox) y la accesibilidad deja de ser requisito de publicación. Este CHK queda **congelado hasta nuevo aviso**; el detalle sigue siendo la fuente única de verdad de la Fase 4.5 del Roadmap.
+> [!warning] Estado (2026-10-29): congelado
+> La distribución actual es local, en **modo desarrollador** (Chrome y Firefox), para compañeros y amistades desarrolladores. La auditoría integral de accesibilidad se aplaza mientras se consolida la estabilidad; este CHK queda **congelado indefinidamente** y se reabre si cambia el alcance o se prioriza expresamente. El detalle sigue siendo la fuente única de verdad de la Fase 4.5 del Roadmap.
 
 > [!info] Fuente única de verdad
 > Este documento es el detalle verificable de la **Fase 4.5** de [`PROY - Roadmap.md`](PROY%20-%20Roadmap.md). Los estados se marcan aquí; el Roadmap solo enlaza.
