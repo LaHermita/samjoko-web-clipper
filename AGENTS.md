@@ -89,6 +89,7 @@ Los documentos usan prefijo de tipo documental según la taxonomía V2:
 - Si la librería tiene múltiples builds, se elige el build para navegador (no Node.js, no ESModule si no es compatible con service worker).
 - Se permite usar CDN solo durante desarrollo/pruebas; en producción el archivo debe estar embebido en el proyecto.
 - El archivo descargado se documenta con un comentario al inicio indicando: nombre, versión, URL de origen y fecha de descarga.
+- **Excepción: herramientas solo de desarrollo.** Se permiten ESLint (vía `npx` o un `package.json` de desarrollo) y GitHub Actions para lint y pruebas, siempre que **nada de ello forme parte del paquete de la extensión** ni sea necesario para ejecutarla.
 
 ---
 
