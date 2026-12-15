@@ -12,3 +12,7 @@ desktop.ini
 *.swo
 .idea/
 .vscode/
+
+# Herramientas de otros asistentes (D10: solo se versionan los temas de .opencode/themes/)
+.freebuff/
+tui.json
